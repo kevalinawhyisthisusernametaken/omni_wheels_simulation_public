@@ -48,3 +48,188 @@ Additional packages:
 
 [![Image](https://img.shields.io/badge/developed%20using-VSCode-green.svg)](https://code.visualstudio.com/)
 [![Image](https://img.shields.io/badge/Developer-arthurgomes4-blue.svg)](https://github.com/arthurgomes4)
+NEW ADDITIONS: 
+Omni-Directional Mobile Robot (ROS + Gazebo Simulation)
+
+This repository contains a complete ROS Melodic simulation of an omni-directional mobile robot, including:
+
+URDF/Xacro robot model
+
+Wheel actuators using gazebo_ros_control
+
+Kinematic mapping node (cmdvel_to_wheels.py)
+
+Fully functional /cmd_vel teleoperation
+
+Validation of omni-wheel kinematic equations from research paper
+
+📂 Repository Structure
+omni_wheels_simulation/
+│
+├── omni_wheel_description/      # Wheel mesh + xacro macro
+├── test_base/                   # Main robot package
+│   ├── urdf/                    # test_base.xacro (robot model)
+│   ├── config/                  # Controller YAMLs
+│   ├── launch/                  # gazebo.launch, display.launch
+│   ├── scripts/                 # cmdvel_to_wheels.py
+│   ├── params/                  # Robot geometry/physical parameters
+│   └── CMakeLists.txt
+│
+└── sample_bots/                 # Example packages (unused)
+
+🚀 Running the Simulation
+Launch Gazebo + robot + controllers + cmd_vel node:
+roslaunch test_base gazebo.launch
+
+Send velocity commands:
+
+Forward:
+
+rostopic pub -1 /cmd_vel geometry_msgs/Twist \
+"{linear: {x: 0.2, y: 0, z: 0}, angular: {x: 0, y: 0, z: 0}}"
+
+
+Sideways:
+
+rostopic pub -1 /cmd_vel geometry_msgs/Twist \
+"{linear: {x: 0, y: 0.2, z: 0}, angular: {x: 0, y: 0, z: 0}}"
+
+
+Rotation:
+
+rostopic pub -1 /cmd_vel geometry_msgs/Twist \
+"{linear: {x: 0, y: 0, z: 0}, angular: {x: 0, y: 0, z: 0.5}}"
+
+📐 Kinematic Model Implemented
+𝜔
+=
+1
+𝑅
+[
+1
+	
+−
+1
+	
+−
+(
+𝐿
++
+𝐻
+)
+
+
+1
+	
+1
+	
+(
+𝐿
++
+𝐻
+)
+
+
+1
+	
+−
+1
+	
+(
+𝐿
++
+𝐻
+)
+
+
+1
+	
+1
+	
+−
+(
+𝐿
++
+𝐻
+)
+]
+[
+𝑣
+𝑥
+
+
+𝑣
+𝑦
+
+
+𝜔
+]
+ω=
+R
+1
+	​
+
+	​
+
+1
+1
+1
+1
+	​
+
+−1
+1
+−1
+1
+	​
+
+−(L+H)
+(L+H)
+(L+H)
+−(L+H)
+	​
+
+	​
+
+	​
+
+v
+x
+	​
+
+v
+y
+	​
+
+ω
+	​
+
+	​
+
+
+𝑅
+=
+0.076
+R=0.076 m
+
+𝐿
+=
+0.15
+L=0.15, 
+𝐻
+=
+0.10
+H=0.10
+
+Implemented in:
+test_base/scripts/cmdvel_to_wheels.py
+
+Includes corrections for wheel direction and ROS body-frame sign convention.
+
+🧪 Validation
+
+✔ Forward
+✔ Sideways
+✔ Rotation
+✔ Diagonal
+✔ Motion matches research paper equations
