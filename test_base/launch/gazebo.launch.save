@@ -1,0 +1,8 @@
+<launch>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch"/>
+  <arg name="model" default="$(find test_base)/urdf/test_base.xacro"/>
+  <param name="robot_description" command="$(find xacro)/xacro $(arg model)"/>
+  <node name="spawn_test_base" pkg="gazebo_ros" type="spawn_model"
+        args="-param robot_description -urdf -model test_base -z 0.5"
+        output="screen"/>
+</launch>

@@ -51,11 +51,13 @@
             <inertia  ixx="0.00156741267852" ixy="0" ixz="0" iyy="0.00156534309855" iyz="0" izz="0.00294038677227" />
         </inertial>
         <visual>
+            <origin xyz="0 0 -0.076"/>
             <geometry>
                 <mesh filename="package://omni_wheel_description/meshes/omni_150mm.STL" scale="0.001 0.001 0.001"/>
             </geometry>
         </visual>
         <collision>
+            <origin xyz="0 0 -0.076"/>
             <geometry>
                 <cylinder radius="${radius}" length="${width*collision_mesh_scaler}"/>
             </geometry>
